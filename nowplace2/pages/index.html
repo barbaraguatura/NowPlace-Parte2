@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NowPlace</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+<header>
+    <h1>NowPlace</h1>
+</header>
+
+<main>
+    <div id="carregando" class="carregando">Carregando...</div>
+
+    <section id="criacaoNow" class="criar tela-oculta">
+        <h2>Criar Now</h2>
+
+        <label for="usuario">Seu nome de usuário</label>
+        <input id="usuario" type="text" maxlength="30" placeholder="Ex.: gabriel" autocomplete="username">
+
+        <div class="camera-box">
+            <video id="camera" autoplay playsinline></video>
+            <canvas id="canvas" hidden></canvas>
+        </div>
+
+        <p id="instrucao">Tire uma foto do lugar onde você está.</p>
+
+        <div class="botoes-camera">
+            <button id="btnFoto">Tirar foto</button>
+            <button id="btnRecomecar">Recomeçar</button>
+        </div>
+
+        <div class="previews">
+            <div>
+                <p>Ambiente</p>
+                <img id="fotoAmbiente" alt="Foto do ambiente">
+                <span id="vazioAmbiente">Sem foto</span>
+            </div>
+
+            <div>
+                <p>Selfie</p>
+                <img id="fotoSelfie" alt="Selfie">
+                <span id="vazioSelfie">Sem foto</span>
+            </div>
+        </div>
+
+        <label for="descricao">O que você está fazendo?</label>
+        <textarea id="descricao" maxlength="120" placeholder="Digite aqui..."></textarea>
+
+        <div id="localizacao">Localização será buscada ao publicar.</div>
+        <button id="btnPublicar" disabled>Publicar Now</button>
+    </section>
+
+    <section id="feedNow" class="meu-now tela-oculta">
+        <h2>Feed</h2>
+
+        <div class="filtros">
+            <label for="raioKm">Raio de busca (km)</label>
+            <div class="linha-filtros">
+                <input id="raioKm" type="number" min="1" max="50" step="1" value="5">
+                <button id="btnBuscar">Buscar Nows</button>
+            </div>
+        </div>
+
+        <div id="statusApi" class="status-api">Informe seu usuário para consultar a API.</div>
+
+        <div id="semPost" class="sem-post">
+            Nenhum Now para mostrar.
+        </div>
+
+        <div id="listaPosts"></div>
+    </section>
+</main>
+
+<script src="../scripts/script.js"></script>
+</body>
+</html>

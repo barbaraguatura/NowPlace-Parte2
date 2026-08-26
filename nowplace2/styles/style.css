@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e78cab;
+    color: white;
+}
+
+body.feed-ativo {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #d85f8a;
+    padding: 20px 6%;
+    border-bottom: 2px solid white;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+main {
+    width: 90%;
+    max-width: 1050px;
+    margin: 35px auto;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+body.feed-ativo main {
+    flex: 1;
+    min-height: 0;
+    margin: 20px auto;
+    align-items: stretch;
+    justify-content: center;
+}
+
+section {
+    flex: 1;
+}
+
+.criar, .meu-now {
+    background: #d9688e;
+    border: 2px solid white;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.tela-oculta {
+    display: none !important;
+}
+
+.carregando {
+    width: 100%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+body.feed-ativo .meu-now {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background: #f8d2df;
+    color: #333;
+    border: 2px solid white;
+    border-radius: 10px;
+}
+
+input:focus, textarea:focus {
+    background: white;
+}
+
+#usuario {
+    margin-bottom: 15px;
+}
+
+.camera-box {
+    width: 100%;
+    height: 310px;
+    background: #222;
+    border: 2px solid white;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#camera {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#instrucao {
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+button {
+    background: #b93f6c;
+    color: white;
+    border: 2px solid white;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a9325d;
+}
+
+button:disabled {
+    background: #b98b9c;
+    cursor: not-allowed;
+}
+
+.botoes-camera, .linha-filtros {
+    display: flex;
+    gap: 8px;
+}
+
+.botoes-camera {
+    margin-bottom: 15px;
+}
+
+#btnRecomecar {
+    background: transparent;
+}
+
+#btnRecomecar:hover {
+    background: #c54e79;
+}
+
+#btnPublicar {
+    width: 100%;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.previews {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.previews div {
+    width: 50%;
+    background: #c54e79;
+    border: 2px solid white;
+    border-radius: 12px;
+    padding: 9px;
+}
+
+.previews p {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.previews img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: none;
+}
+
+.previews span {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed white;
+    border-radius: 8px;
+    color: #ffe6ef;
+    font-size: 12px;
+}
+
+textarea {
+    height: 90px;
+    resize: none;
+    margin-bottom: 12px;
+}
+
+#localizacao, .status-api {
+    background: #c54e79;
+    border: 2px solid white;
+    border-radius: 10px;
+    padding: 11px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.filtros {
+    margin-bottom: 12px;
+}
+
+#raioKm {
+    width: 100px;
+}
+
+#btnBuscar {
+    flex: 1;
+}
+
+.status-api.sucesso {
+    background: #568c62;
+}
+
+.status-api.erro {
+    background: #a83b58;
+}
+
+.sem-post {
+    min-height: 300px;
+    background: #c54e79;
+    border: 2px dashed white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+#listaPosts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+body.feed-ativo #listaPosts {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    scrollbar-color: #b93f6c #f8d2df;
+    scrollbar-width: thin;
+}
+
+body.feed-ativo #listaPosts::-webkit-scrollbar {
+    width: 8px;
+}
+
+body.feed-ativo #listaPosts::-webkit-scrollbar-track {
+    background: #f8d2df;
+    border-radius: 8px;
+}
+
+body.feed-ativo #listaPosts::-webkit-scrollbar-thumb {
+    background: #b93f6c;
+    border-radius: 8px;
+}
+
+.post {
+    flex: 0 0 auto;
+    background: #c54e79;
+    border: 2px solid white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.fotos-post {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    background: #222;
+    overflow: hidden;
+    border-bottom: 2px solid white;
+}
+
+.foto-principal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: grab;
+}
+
+.foto-menor {
+    position: absolute;
+    width: 110px;
+    height: 140px;
+    top: 14px;
+    right: 14px;
+    object-fit: cover;
+    border: 3px solid white;
+    border-radius: 12px;
+    cursor: grab;
+}
+
+.info-post {
+    padding: 16px;
+}
+
+.autor-post {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.texto-post {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.local-post {
+    display: inline-block;
+    background: #ad3964;
+    border: 1px solid white;
+    border-radius: 15px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.tempo-post {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #ffe4ed;
+}
+
+@media (max-width: 750px) {
+    main {
+        flex-direction: column;
+    }
+
+    .criar, .meu-now {
+        width: 100%;
+    }
+
+    body.feed-ativo main {
+        margin: 12px auto;
+    }
+
+    .camera-box {
+        height: 280px;
+    }
+
+    .fotos-post {
+        height: 400px;
+    }
+}
